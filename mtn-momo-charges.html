@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MTN MoMo Charges Calculator Uganda: Send and Withdraw Fees | UgHelp</title>
+<meta name="description" content="Work out MTN Mobile Money fees in Uganda for any amount: sending, bank transfers and agent withdrawals, including the 0.5% withdrawal tax.">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.calc{background:var(--card);border:1px solid var(--line);padding:1.25rem;margin:1.25rem 0}
+.calc label{display:block;font-weight:600;margin:.75rem 0 .25rem}
+.calc input,.calc select{width:100%;font:inherit;padding:.7rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px}
+.calc input:focus-visible,.calc select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+#out{margin-top:1.25rem;font-size:1.05rem}
+#out .big{font-size:1.8rem;font-weight:700;margin:.25rem 0}
+#out dl{margin:.5rem 0;display:grid;grid-template-columns:1fr auto;gap:.3rem 1rem}
+#out dd{margin:0;text-align:right}
+.err{color:var(--warn)}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">UgHelp</a>
+<nav aria-label="Main"><a href="/#guides">Guides</a><a href="/#tools">Tools</a></nav>
+</div></header>
+<main class="wrap">
+<h1>MTN MoMo charges calculator</h1>
+<div class="verified"><strong>Last verified:</strong> 4 December 2026 &middot; <strong>Official source:</strong> <a href="https://www.mtn.co.ug/tariffs/mobile-money-tariffs/">MTN Uganda mobile money tariffs</a></div>
+
+<form class="calc" onsubmit="return false">
+<label for="amt">Amount (UGX)</label>
+<input id="amt" inputmode="numeric" autocomplete="off" placeholder="e.g. 100000">
+<label for="kind">What do you want to do?</label>
+<select id="kind">
+<option value="wd">Withdraw cash from an agent</option>
+<option value="send">Send to MTN or another network</option>
+<option value="bank">Send to a bank account</option>
+</select>
+<div id="out" aria-live="polite"></div>
+</form>
+
+<h2>How the charges work</h2>
+<p>Sending money costs a fee that depends on the amount. Withdrawing cash costs a bigger agent fee, plus a government tax of 0.5% of the amount you withdraw. MTN deducts these from your wallet automatically, so never pay an agent separately.</p>
+<p>Because the fee and tax come out of your wallet, you need the amount plus the charges to withdraw the full amount.</p>
+
+<h2>Limits</h2>
+<p>MTN lists a minimum transaction of UGX 500 and a maximum of UGX 5,000,000.</p>
+
+<p class="status">Fees can change. Confirm the exact charge on your MoMo prompt before you approve. Airtel Money is coming once we have verified its official tariffs.</p>
+</main>
+<footer class="site"><div class="wrap">
+<p>UgHelp is an independent information site and is not affiliated with MTN Uganda or any government body.</p>
+</div></footer>
+<script>
+// Source: MTN Uganda mobile money tariffs page, checked 4 Dec 2026. null = not offered in that band.
+var B=[[500,2500,100,null,330],[2501,5000,100,1500,440],[5001,15000,500,1500,700],[15001,30000,500,1500,880],[30001,45000,500,1500,1210],[45001,60000,500,1500,1500],[60001,125000,1000,1500,1925],[125001,250000,1000,2250,3575],[250001,500000,1000,4100,7000],[500001,1000000,1500,6150,12500],[1000001,2000000,2000,9250,15000],[2000001,4000000,2000,11300,18000],[4000001,5000000,2000,11300,20000]];
+var a=document.getElementById('amt'),k=document.getElementById('kind'),o=document.getElementById('out');
+function f(n){return n.toLocaleString('en-US')}
+function calc(){
+  var v=parseInt(a.value.replace(/[^0-9]/g,''),10);
+  if(!a.value.trim()){o.textContent='';return}
+  if(isNaN(v)||v<500||v>5000000){o.innerHTML='<span class="err">Enter an amount from UGX 500 to 5,000,000.</span>';return}
+  var b=B.filter(function(r){return v>=r[0]&&v<=r[1]})[0];
+  var kind=k.value,fee=kind==='wd'?b[4]:kind==='send'?b[2]:b[3],tax=0;
+  if(fee===null){o.innerHTML='<span class="err">MTN does not list bank transfers for amounts up to UGX 2,500.</span>';return}
+  if(kind==='wd')tax=Math.round(v*0.005);
+  var tot=fee+tax,h='<div>Total charges</div><div class="big">UGX '+f(tot)+'</div><dl><dt>Fee</dt><dd>UGX '+f(fee)+'</dd>';
+  if(kind==='wd')h+='<dt>Withdrawal tax (0.5%)</dt><dd>UGX '+f(tax)+'</dd>';
+  h+='<dt>Wallet balance needed</dt><dd>UGX '+f(v+tot)+'</dd></dl>';
+  o.innerHTML=h;
+}
+a.addEventListener('input',calc);k.addEventListener('change',calc);
+</script>
+</body>
+</html>

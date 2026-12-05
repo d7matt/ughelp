@@ -45,17 +45,17 @@
 <h2>How the charges work</h2>
 <p>Sending money costs a fee that depends on the amount. Withdrawing cash costs a bigger agent fee, plus a government tax of 0.5% of the amount you withdraw. Both networks deduct the charges from your wallet automatically, so never pay an agent separately. You need your amount plus the charges in your wallet to withdraw the full amount.</p>
 
-<p class="note">Airtel&rsquo;s fee for sending to another phone is not added yet, and its bank-transfer table starts at UGX 5,001. We only publish figures we have checked against Airtel&rsquo;s own table. Fees can change, so confirm the exact charge on your phone prompt before you approve.</p>
+<p class="note">Airtel&rsquo;s bank-transfer table starts at UGX 5,001, so no Airtel fee is shown below that. We only publish figures we have checked against Airtel&rsquo;s own table. Fees can change, so confirm the exact charge on your phone prompt before you approve.</p>
 </main>
 <footer class="site"><div class="wrap">
 <p>UgHelp is an independent information site and is not affiliated with MTN Uganda, Airtel Uganda or any government body.</p>
 </div></footer>
 <script>
 // [min,max,send,bank,withdraw]; null = not offered or not yet verified.
-// MTN: MTN Uganda tariffs page. Airtel withdrawals: Airtel Money transaction fees page (agent withdrawals and wallet-to-bank). Checked 4 Dec 2026.
+// MTN: MTN Uganda tariffs page. Airtel withdrawals: Airtel Money transaction fees page (withdrawals, wallet-to-bank, sending). Checked 4 Dec 2026.
 var D={
 MTN:[[500,2500,100,null,330],[2501,5000,100,1500,440],[5001,15000,500,1500,700],[15001,30000,500,1500,880],[30001,45000,500,1500,1210],[45001,60000,500,1500,1500],[60001,125000,1000,1500,1925],[125001,250000,1000,2250,3575],[250001,500000,1000,4100,7000],[500001,1000000,1500,6150,12500],[1000001,2000000,2000,9250,15000],[2000001,4000000,2000,11300,18000],[4000001,5000000,2000,11300,20000]],
-Airtel:[[500,2500,null,null,330],[2501,5000,null,null,440],[5001,15000,null,700,700],[15001,30000,null,880,880],[30001,45000,null,1210,1210],[45001,60000,null,1500,1500],[60001,125000,null,1500,1925],[125001,250000,null,2250,3575],[250001,500000,null,4100,7000],[500001,1000000,null,6150,12500],[1000001,2000000,null,9250,15000],[2000001,3000000,null,11300,18000],[3000001,4000000,null,11300,18000],[4000001,5000000,null,11300,18000]]};
+Airtel:[[500,2500,100,null,330],[2501,5000,100,null,440],[5001,15000,500,700,700],[15001,30000,500,880,880],[30001,45000,500,1210,1210],[45001,60000,500,1500,1500],[60001,125000,1000,1500,1925],[125001,250000,1000,2250,3575],[250001,500000,1000,4100,7000],[500001,1000000,1500,6150,12500],[1000001,2000000,2000,9250,15000],[2000001,3000000,2000,11300,18000],[3000001,4000000,2000,11300,18000],[4000001,5000000,2000,11300,18000]]};
 var a=document.getElementById('amt'),k=document.getElementById('kind'),o=document.getElementById('out');
 var IDX={send:2,bank:3,wd:4};
 function f(n){return n.toLocaleString('en-US')}

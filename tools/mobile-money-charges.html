@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobile Money Charges Calculator Uganda: MTN vs Airtel | UgHelp</title>
+<meta name="description" content="Compare MTN MoMo and Airtel Money fees in Uganda for any amount, including the 0.5% withdrawal tax. Sources and check dates shown.">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+.calc{background:var(--card);border:1px solid var(--line);padding:1.25rem;margin:1.25rem 0}
+.calc label{display:block;font-weight:600;margin:.75rem 0 .25rem}
+.calc input,.calc select{width:100%;font:inherit;padding:.7rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px}
+.calc input:focus-visible,.calc select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+#out{margin-top:1.25rem}
+.net{border-top:1px solid var(--line);padding:.9rem 0}
+.net h3{margin:0 0 .25rem;font-size:1rem}
+.net .big{font-size:1.6rem;font-weight:700}
+.net dl{margin:.4rem 0 0;display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;font-size:.95rem}
+.net dd{margin:0;text-align:right}
+.err{color:var(--warn)}
+.note{color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">UgHelp</a>
+<nav aria-label="Main"><a href="/#guides">Guides</a><a href="/#tools">Tools</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Mobile money charges: MTN vs Airtel</h1>
+<div class="verified"><strong>Last verified:</strong> 4 December 2026 &middot; <strong>Official sources:</strong> <a href="https://www.mtn.co.ug/tariffs/mobile-money-tariffs/">MTN Uganda tariffs</a> &middot; <a href="https://www.airtel.co.ug/airtelmoney/transaction_fees">Airtel Money transaction fees</a></div>
+
+<form class="calc" onsubmit="return false">
+<label for="amt">Amount (UGX)</label>
+<input id="amt" inputmode="numeric" autocomplete="off" placeholder="e.g. 100000">
+<label for="kind">What do you want to do?</label>
+<select id="kind">
+<option value="wd">Withdraw cash from an agent</option>
+<option value="send">Send to the same or another network</option>
+<option value="bank">Send to a bank account</option>
+</select>
+<div id="out" aria-live="polite"></div>
+</form>
+
+<h2>How the charges work</h2>
+<p>Sending money costs a fee that depends on the amount. Withdrawing cash costs a bigger agent fee, plus a government tax of 0.5% of the amount you withdraw. Both networks deduct the charges from your wallet automatically, so never pay an agent separately. You need your amount plus the charges in your wallet to withdraw the full amount.</p>
+
+<p class="note">Airtel&rsquo;s fee for sending to another phone is not added yet, and its bank-transfer table starts at UGX 5,001. We only publish figures we have checked against Airtel&rsquo;s own table. Fees can change, so confirm the exact charge on your phone prompt before you approve.</p>
+</main>
+<footer class="site"><div class="wrap">
+<p>UgHelp is an independent information site and is not affiliated with MTN Uganda, Airtel Uganda or any government body.</p>
+</div></footer>
+<script>
+// [min,max,send,bank,withdraw]; null = not offered or not yet verified.
+// MTN: MTN Uganda tariffs page. Airtel withdrawals: Airtel Money transaction fees page (agent withdrawals and wallet-to-bank). Checked 4 Dec 2026.
+var D={
+MTN:[[500,2500,100,null,330],[2501,5000,100,1500,440],[5001,15000,500,1500,700],[15001,30000,500,1500,880],[30001,45000,500,1500,1210],[45001,60000,500,1500,1500],[60001,125000,1000,1500,1925],[125001,250000,1000,2250,3575],[250001,500000,1000,4100,7000],[500001,1000000,1500,6150,12500],[1000001,2000000,2000,9250,15000],[2000001,4000000,2000,11300,18000],[4000001,5000000,2000,11300,20000]],
+Airtel:[[500,2500,null,null,330],[2501,5000,null,null,440],[5001,15000,null,700,700],[15001,30000,null,880,880],[30001,45000,null,1210,1210],[45001,60000,null,1500,1500],[60001,125000,null,1500,1925],[125001,250000,null,2250,3575],[250001,500000,null,4100,7000],[500001,1000000,null,6150,12500],[1000001,2000000,null,9250,15000],[2000001,3000000,null,11300,18000],[3000001,4000000,null,11300,18000],[4000001,5000000,null,11300,18000]]};
+var a=document.getElementById('amt'),k=document.getElementById('kind'),o=document.getElementById('out');
+var IDX={send:2,bank:3,wd:4};
+function f(n){return n.toLocaleString('en-US')}
+function one(name,v,kind){
+  var b=D[name].filter(function(r){return v>=r[0]&&v<=r[1]})[0];
+  var fee=b[IDX[kind]];
+  if(fee===null)return {name:name,na:true};
+  var tax=kind==='wd'?Math.round(v*0.005):0;
+  return {name:name,fee:fee,tax:tax,tot:fee+tax,need:v+fee+tax};
+}
+function card(r,kind){
+  if(r.na)return '<div class="net"><h3>'+r.name+'</h3><span class="note">Not available for this amount or not added yet.</span></div>';
+  var h='<div class="net"><h3>'+r.name+'</h3><div class="big">UGX '+f(r.tot)+'</div><dl><dt>Fee</dt><dd>UGX '+f(r.fee)+'</dd>';
+  if(kind==='wd')h+='<dt>Withdrawal tax (0.5%)</dt><dd>UGX '+f(r.tax)+'</dd>';
+  return h+'<dt>Wallet balance needed</dt><dd>UGX '+f(r.need)+'</dd></dl></div>';
+}
+function calc(){
+  if(!a.value.trim()){o.textContent='';return}
+  var v=parseInt(a.value.replace(/[^0-9]/g,''),10),kind=k.value;
+  if(isNaN(v)||v<500||v>5000000){o.innerHTML='<span class="err">Enter an amount from UGX 500 to 5,000,000.</span>';return}
+  var m=one('MTN',v,kind),t=one('Airtel',v,kind),h=card(m,kind)+card(t,kind);
+  if(!m.na&&!t.na)h+='<p class="note">'+(m.tot===t.tot?'Both networks charge the same.':(m.tot<t.tot?'MTN':'Airtel')+' is cheaper by UGX '+f(Math.abs(m.tot-t.tot))+'.')+'</p>';
+  o.innerHTML=h;
+}
+a.addEventListener('input',calc);k.addEventListener('change',calc);
+</script>
+</body>
+</html>
